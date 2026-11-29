@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tollywood Guess Master — Telugu Cinema Quiz Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b051d;
+      --bg-mid: #190a38;
+      --surface: rgba(255, 255, 255, 0.08);
+      --surface-strong: rgba(25, 14, 56, 0.85);
+      --border: rgba(255, 255, 255, 0.16);
+      --gold: #ffb800;
+      --gold-glow: rgba(255, 184, 0, 0.45);
+      --magenta: #ff2e93;
+      --teal: #00e5c3;
+      --cyan: #00c2ff;
+      --purple: #9d4edd;
+      --crimson: #ff3b5c;
+      --emerald: #10e88a;
+      --text-main: #ffffff;
+      --text-muted: #c8bfe7;
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-pill: 999px;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at 15% 15%, #2f1160 0%, transparent 45%),
+                  radial-gradient(circle at 85% 20%, #4b0d4e 0%, transparent 45%),
+                  radial-gradient(circle at 50% 90%, #092c4c 0%, transparent 50%),
+                  linear-gradient(145deg, var(--bg-deep), var(--bg-mid));
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Animated Ambient Cinema Glows */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.35;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: var(--magenta);
+      top: -90px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: var(--gold);
+      bottom: -120px;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 280px;
+      height: 280px;
+      background: var(--cyan);
+      top: 45%;
+      left: 55%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.12); }
+    }
+
+    /* Film Strip Top Border */
+    .filmstrip {
+      height: 10px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold) 0px,
+        var(--gold) 18px,
+        #120826 18px,
+        #120826 30px
+      );
+      opacity: 0.85;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* App Container */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(18, 9, 41, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .logo-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--gold), var(--magenta));
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 6px 18px rgba(255, 46, 147, 0.45);
+      flex-shrink: 0;
+    }
+
+    .logo-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: 1.2px;
+      line-height: 1;
+      background: linear-gradient(90deg, #fff, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-sub {
+      font-size: 0.72rem;
+      color: var(--teal);
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      animation: fadeSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* HERO SECTION */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: 36px 24px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(123, 44, 191, 0.42), rgba(255, 46, 147, 0.25), rgba(255, 184, 0, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 229, 195, 0.16);
+      border: 1px solid rgba(0, 229, 195, 0.45);
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-heading {
+      font-size: clamp(2rem, 5vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 14px;
+      text-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-heading span {
+      background: linear-gradient(90deg, var(--gold), #ff7eb3, var(--teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      max-width: 650px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      font-size: 1.03rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn-play-now {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--gold), #ff6a00);
+      color: #16092e;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px var(--gold-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-play-now:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 36px rgba(255, 184, 0, 0.65);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    /* Quick Settings Bar (Input Style & Difficulty) */
+    .settings-strip {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .setting-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 5, 29, 0.52);
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .setting-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding-left: 6px;
+    }
+
+    .seg-btn {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--magenta), var(--purple));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 46, 147, 0.4);
+    }
+
+    /* Stats Ribbon */
+    .stats-ribbon {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Section Header */
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Game Mode Cards */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 18px;
+    }
+
+    .mode-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 22px;
+      border-radius: 24px;
+      background: rgba(25, 13, 54, 0.78);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .mode-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: var(--card-accent, var(--gold));
+    }
+
+    .mode-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .mode-card[data-mode="missing"] { --card-accent: linear-gradient(90deg, #ffb800, #ff6a00); }
+    .mode-card[data-mode="emoji"]   { --card-accent: linear-gradient(90deg, #ff2e93, #ff7eb3); }
+    .mode-card[data-mode="clues"]   { --card-accent: linear-gradient(90deg, #00c2ff, #00e5c3); }
+    .mode-card[data-mode="expert"]  { --card-accent: linear-gradient(90deg, #9d4edd, #ff3b5c); }
+
+    .mode-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .mode-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.09);
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+    }
+
+    .mode-best {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 184, 0, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(255, 184, 0, 0.3);
+    }
+
+    .mode-name {
+      font-size: 1.28rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .mode-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .mode-preview {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      color: #fff;
+      margin-bottom: 18px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .mode-play-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--card-accent);
+      color: #100624;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.18s ease, transform 0.18s ease;
+    }
+
+    .mode-card[data-mode="emoji"] .mode-play-btn,
+    .mode-card[data-mode="expert"] .mode-play-btn {
+      color: #fff;
+    }
+
+    .mode-play-btn:hover {
+      filter: brightness(1.08);
+      transform: scale(1.02);
+    }
+
+    /* GAME ARENA VIEW */
+    .game-hud {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: rgba(18, 9, 41, 0.82);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      margin-bottom: 16px;
+    }
+
+    .hud-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hud-mode-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--teal);
+    }
+
+    .hud-progress-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    /* Timer Ring */
+    .timer-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+    }
+
+    .timer-svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+
+    .timer-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.12);
+      stroke-width: 6;
+    }
+
+    .timer-ring {
+      fill: none;
+      stroke: var(--emerald);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 176;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.25s linear, stroke 0.3s ease;
+    }
+
+    .timer-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .timer-wrap.warning .timer-ring { stroke: var(--gold); }
+    .timer-wrap.danger .timer-ring  { stroke: var(--crimson); }
+    .timer-wrap.danger {
+      animation: pulseDanger 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseDanger {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .hud-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .hud-score-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .hud-score-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 10%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--teal), var(--gold), var(--magenta));
+      transition: width 0.35s ease;
+    }
+
+    /* Question Card */
+    .question-card {
+      background: rgba(25, 13, 54, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(16px);
+    }
+
+    .q-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .diff-badge {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .diff-easy   { background: rgba(16, 232, 138, 0.18); color: var(--emerald); border: 1px solid rgba(16, 232, 138, 0.4); }
+    .diff-medium { background: rgba(255, 184, 0, 0.18);  color: var(--gold);    border: 1px solid rgba(255, 184, 0, 0.4); }
+    .diff-hard   { background: rgba(255, 59, 92, 0.18);  color: #ff6b81;        border: 1px solid rgba(255, 59, 92, 0.45); }
+
+    .q-worth-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+    }
+
+    .q-worth-pill strong {
+      color: var(--gold);
+    }
+
+    /* Prompt Stage */
+    .prompt-stage {
+      min-height: 135px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(11, 5, 29, 0.72), rgba(45, 18, 86, 0.55));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .prompt-instruction {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    /* Masked Letter Tiles */
+    .tiles-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 20px;
+      max-width: 100%;
+    }
+
+    .word-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .letter-tile {
+      width: 34px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .letter-tile.revealed {
+      background: linear-gradient(145deg, rgba(255, 184, 0, 0.25), rgba(255, 106, 0, 0.2));
+      border: 1px solid rgba(255, 184, 0, 0.65);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 184, 0, 0.2);
+    }
+
+    .letter-tile.blank {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .letter-tile.punct {
+      width: auto;
+      padding: 0 4px;
+      background: transparent;
+      border: none;
+      color: var(--gold);
+    }
+
+    /* Emoji Stage */
+    .emoji-display {
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      letter-spacing: 10px;
+      line-height: 1.3;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+      animation: popEmoji 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popEmoji {
+      from { transform: scale(0.7); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    /* Clue Stage */
+    .clue-box {
+      font-size: clamp(1.04rem, 2.5vw, 1.24rem);
+      font-weight: 600;
+      color: #fff;
+      max-width: 680px;
+      line-height: 1.55;
+    }
+
+    /* Hints Area */
+    .hints-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hints-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 184, 0, 0.4);
+      background: rgba(255, 184, 0, 0.12);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .hint-btn:hover:not(:disabled) {
+      background: rgba(255, 184, 0, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .hint-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hint-reveal-box {
+      display: none;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: rgba(0, 194, 255, 0.12);
+      border: 1px solid rgba(0, 194, 255, 0.35);
+      color: #d8f6ff;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .hint-reveal-box.visible {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    /* Answer Choices (4-Choice Mode) */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      min-height: 56px;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.correct {
+      background: rgba(16, 232, 138, 0.24);
+      border-color: var(--emerald);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(16, 232, 138, 0.35);
+    }
+
+    .choice-btn.wrong {
+      background: rgba(255, 59, 92, 0.25);
+      border-color: var(--crimson);
+      animation: shake 0.35s ease;
+    }
+
+    .choice-btn.eliminated {
+      opacity: 0.25;
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Type Answer Input */
+    .type-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .type-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      background: rgba(11, 5, 29, 0.72);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .type-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 18px rgba(0, 229, 195, 0.25);
+    }
+
+    .submit-guess-btn {
+      padding: 15px 26px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--teal), #00a8ff);
+      color: #0b051d;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .submit-guess-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .submit-guess-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Feedback Banner */
+    .feedback-panel {
+      display: none;
+      padding: 18px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    .feedback-panel.visible {
+      display: block;
+    }
+
+    .feedback-panel.is-correct {
+      background: rgba(16, 232, 138, 0.14);
+      border: 1px solid rgba(16, 232, 138, 0.5);
+    }
+
+    .feedback-panel.is-wrong {
+      background: rgba(255, 59, 92, 0.15);
+      border: 1px solid rgba(255, 59, 92, 0.5);
+    }
+
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-status {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .feedback-pts {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .feedback-movie-info {
+      font-size: 0.92rem;
+      color: #e9e2ff;
+      line-height: 1.5;
+    }
+
+    .next-row {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .next-row.visible {
+      display: flex;
+    }
+
+    .btn-next {
+      margin-left: auto;
+      padding: 14px 28px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--gold), #ff6a00);
+      color: #16092e;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 184, 0, 0.35);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-2px);
+    }
+
+    /* RESULTS VIEW */
+    .results-card {
+      background: rgba(25, 13, 54, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 28px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--gold), var(--magenta));
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(255, 46, 147, 0.4);
+    }
+
+    .final-score-big {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 8vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 8px 0;
+    }
+
+    .new-record-tag {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 232, 138, 0.2);
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+
+    .result-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .result-box-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .result-box-lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .results-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .review-list {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.28);
+      border-left: 4px solid var(--emerald);
+      flex-wrap: wrap;
+    }
+
+    .review-item.missed {
+      border-left-color: var(--crimson);
+    }
+
+    .review-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .review-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .review-pts {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Responsive Tweaks */
+    @media (max-width: 640px) {
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .game-hud {
+        grid-template-columns: 1fr auto;
+      }
+
+      .hud-right {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 8px;
+      }
+
+      .letter-tile {
+        width: 28px;
+        height: 36px;
+        font-size: 1rem;
+      }
+
+      .hero-card {
+        padding: 26px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="filmstrip"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-shell">
+    <!-- TOP NAVBAR -->
+    <header class="navbar">
+      <button class="logo-btn" id="btn-logo-home" title="Return to Home">
+        <div class="logo-icon">🎬</div>
+        <div class="logo-text-wrap">
+          <span class="logo-title">Tollywood Guess Master</span>
+          <span class="logo-sub">120+ Telugu Cinema Classics &amp; Hits</span>
+        </div>
+      </button>
+
+      <div class="nav-actions">
+        <button class="pill-btn" id="btn-sound-toggle" aria-label="Toggle sound effects">
+          🔊 Sound On
+        </button>
+        <button class="pill-btn" id="btn-nav-home" style="display: none;">
+          🏠 Home
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOMEPAGE -->
+    <main id="view-home" class="view active">
+      <section class="hero-card">
+        <div class="hero-badge">⭐ Ultimate Telugu Movie Challenge</div>
+        <h1 class="hero-heading">How Well Do You Know <span>Telugu Cinema?</span></h1>
+        <p class="hero-desc">
+          Test your Tollywood stardom across 120+ iconic Telugu movies—from golden-era classics to pan-India blockbusters. Beat the 15-second clock across 4 thrilling game modes!
+        </p>
+
+        <div class="hero-cta-row">
+          <button class="btn-play-now" id="btn-hero-play">
+            ▶ Play Now
+          </button>
+          <button class="btn-secondary" id="btn-scroll-modes">
+            🎮 Browse 4 Game Modes
+          </button>
+        </div>
+
+        <div class="settings-strip">
+          <div class="setting-group" role="group" aria-label="Answer Style">
+            <span class="setting-label">Answer Style:</span>
+            <button class="seg-btn active" data-style="choice">🎯 4 Choices</button>
+            <button class="seg-btn" data-style="type">⌨️ Type Title</button>
+          </div>
+
+          <div class="setting-group" role="group" aria-label="Difficulty Filter">
+            <span class="setting-label">Difficulty:</span>
+            <button class="seg-btn active" data-diff="all">All Levels</button>
+            <button class="seg-btn" data-diff="easy">Easy</button>
+            <button class="seg-btn" data-diff="medium">Medium</button>
+            <button class="seg-btn" data-diff="hard">Hard</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOCAL STATS RIBBON -->
+      <section class="stats-ribbon" aria-label="Your Local Stats">
+        <div class="stat-tile">
+          <div class="stat-val" id="stat-games">0</div>
+          <div class="stat-lbl">Games Played</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val" id="stat-best">0</div>
+          <div class="stat-lbl">Overall High Score</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val" id="stat-correct">0</div>
+          <div class="stat-lbl">Movies Guessed</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val" id="stat-streak">0</div>
+          <div class="stat-lbl">Best Streak 🔥</div>
+        </div>
+      </section>
+
+      <!-- GAME MODES SECTION -->
+      <section id="modes-section">
+        <div class="section-title-row">
+          <div>
+            <h2 class="section-title">Choose Your Game Mode</h2>
+            <p class="section-sub">10 randomized questions per round • 15 seconds per question • 10 points each</p>
+          </div>
+          <button class="pill-btn" id="btn-reset-stats" title="Clear local scores">
+            🗑️ Reset Local Scores
+          </button>
+        </div>
+
+        <div class="modes-grid">
+          <!-- Mode 1: Missing Letters -->
+          <article class="mode-card" data-mode="missing">
+            <div>
+              <div class="mode-top">
+                <div class="mode-icon">🔤</div>
+                <span class="mode-best" id="best-missing">Best: 0</span>
+              </div>
+              <h3 class="mode-name">Missing Letters</h3>
+              <p class="mode-desc">
+                Decode Telugu movie titles in English with 50%–70% of the letters hidden.
+              </p>
+              <div class="mode-preview">R _ _ G _ S _ H _ L _ M</div>
+            </div>
+            <button class="mode-play-btn" data-start-mode="missing">Play Missing Letters →</button>
+          </article>
+
+          <!-- Mode 2: Emoji Challenge -->
+          <article class="mode-card" data-mode="emoji">
+            <div>
+              <div class="mode-top">
+                <div class="mode-icon">😎</div>
+                <span class="mode-best" id="best-emoji">Best: 0</span>
+              </div>
+              <h3 class="mode-name">Emoji Challenge</h3>
+              <p class="mode-desc">
+                Read expressive emoji combinations and identify the blockbuster Telugu film they represent.
+              </p>
+              <div class="mode-preview">🔥 🌊 🐅 🤝</div>
+            </div>
+            <button class="mode-play-btn" data-start-mode="emoji">Play Emoji Challenge →</button>
+          </article>
+
+          <!-- Mode 3: Movie Clues -->
+          <article class="mode-card" data-mode="clues">
+            <div>
+              <div class="mode-top">
+                <div class="mode-icon">🕵️</div>
+                <span class="mode-best" id="best-clues">Best: 0</span>
+              </div>
+              <h3 class="mode-name">Movie Clues</h3>
+              <p class="mode-desc">
+                Guess the movie from story plots, iconic characters, and star cast hints.
+              </p>
+              <div class="mode-preview">“A soldier writes letters from Kashmir...”</div>
+            </div>
+            <button class="mode-play-btn" data-start-mode="clues">Play Movie Clues →</button>
+          </article>
+
+          <!-- Mode 4: Expert Challenge -->
+          <article class="mode-card" data-mode="expert">
+            <div>
+              <div class="mode-top">
+                <div class="mode-icon">🔥</div>
+                <span class="mode-best" id="best-expert">Best: 0</span>
+              </div>
+              <h3 class="mode-name">Expert Challenge</h3>
+              <p class="mode-desc">
+                True die-hard fans only! Guess long Telugu movie titles with just 2–3 letters revealed.
+              </p>
+              <div class="mode-preview">A _ _   _ _ I _ _ _ _ _ _ _ _ _ _ _ _ L _ _</div>
+            </div>
+            <button class="mode-play-btn" data-start-mode="expert">Play Expert Challenge →</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: GAMEPLAY ARENA -->
+    <section id="view-game" class="view" aria-live="polite">
+      <div class="game-hud">
+        <div class="hud-left">
+          <span class="hud-mode-tag" id="hud-mode-name">Missing Letters</span>
+          <span class="hud-progress-text" id="hud-q-counter">Question 1 / 10</span>
+        </div>
+
+        <div class="timer-wrap" id="timer-wrap">
+          <svg class="timer-svg" width="68" height="68" viewBox="0 0 68 68">
+            <circle class="timer-track" cx="34" cy="34" r="28"></circle>
+            <circle class="timer-ring" id="timer-ring" cx="34" cy="34" r="28"></circle>
+          </svg>
+          <span class="timer-num" id="timer-num">15</span>
+        </div>
+
+        <div class="hud-right">
+          <span class="hud-score-label">Current Score</span>
+          <span class="hud-score-val" id="hud-score">0 pts</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta-row">
+          <span class="diff-badge diff-easy" id="q-diff-badge">Easy</span>
+          <span class="q-worth-pill" id="q-worth-pill">Reward: <strong>10 pts</strong></span>
+        </div>
+
+        <div class="prompt-stage" id="prompt-stage">
+          <!-- Dynamic Prompt Rendered Here -->
+        </div>
+
+        <!-- Hint Controls -->
+        <div class="hints-area">
+          <div class="hints-btn-row" id="hints-btn-row">
+            <!-- Dynamic Hint Buttons -->
+          </div>
+          <div class="hint-reveal-box" id="hint-reveal-box"></div>
+        </div>
+
+        <!-- 4-Choice Answer Area -->
+        <div class="choices-grid" id="choices-grid"></div>
+
+        <!-- Type Answer Area -->
+        <form class="type-form" id="type-form" style="display: none;">
+          <input
+            type="text"
+            class="type-input"
+            id="type-input"
+            placeholder="Type the Telugu movie title..."
+            autocomplete="off"
+          />
+          <button type="submit" class="submit-guess-btn" id="btn-submit-type">
+            Submit Guess
+          </button>
+        </form>
+
+        <!-- Feedback Banner -->
+        <div class="feedback-panel" id="feedback-panel">
+          <div class="feedback-header">
+            <span class="feedback-status" id="feedback-status"></span>
+            <span class="feedback-pts" id="feedback-pts"></span>
+          </div>
+          <div class="feedback-movie-info" id="feedback-info"></div>
+        </div>
+
+        <!-- Next / Quit Controls -->
+        <div class="next-row" id="next-row">
+          <button class="pill-btn" id="btn-quit-game">✕ Exit Round</button>
+          <button class="btn-next" id="btn-next-q">Next Question →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FINAL RESULTS -->
+    <section id="view-results" class="view">
+      <div class="results-card">
+        <div class="rank-badge" id="res-rank-badge">🏆 Tollywood Mega Star</div>
+        <h2>Round Complete!</h2>
+        <div class="final-score-big" id="res-final-score">0 / 100</div>
+        <div class="new-record-tag" id="res-new-record" style="display: none;">
+          🎉 New High Score for This Mode!
+        </div>
+
+        <div class="results-grid">
+          <div class="result-box">
+            <div class="result-box-val" id="res-correct">0 / 10</div>
+            <div class="result-box-lbl">Correct Answers</div>
+          </div>
+          <div class="result-box">
+            <div class="result-box-val" id="res-accuracy">0%</div>
+            <div class="result-box-lbl">Accuracy</div>
+          </div>
+          <div class="result-box">
+            <div class="result-box-val" id="res-hints">0</div>
+            <div class="result-box-lbl">Hints Used (-pts)</div>
+          </div>
+          <div class="result-box">
+            <div class="result-box-val" id="res-streak">0</div>
+            <div class="result-box-lbl">Round Best Streak</div>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button class="btn-play-now" id="btn-play-again">🔄 Play Again</button>
+          <button class="btn-secondary" id="btn-results-home">🏠 All Game Modes</button>
+        </div>
+
+        <h3 style="text-align: left; margin-bottom: 12px; font-size: 1.05rem;">Round Recap</h3>
+        <div class="review-list" id="res-review-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* ============================================================
+       120 GENUINE TELUGU MOVIES DATABASE
+       ============================================================ */
+    const MOVIES = [
+      // EASY (40)
+      { title: "Baahubali: The Beginning", alt: ["Baahubali", "Bahubali", "Baahubali 1", "Bahubali The Beginning"], year: 2015, diff: "easy", actor: "Prabhas & Rana Daggubati", director: "S.S. Rajamouli", character: "Shivudu / Amarendra Baahubali", genre: "Epic Action", emojis: "👑 ⚔️ 🌊 🏔️", clue: "Raised by tribal villagers near a massive waterfall, a young man discovers his royal lineage and the kingdom of Mahishmati." },
+      { title: "Baahubali 2: The Conclusion", alt: ["Baahubali 2", "Bahubali 2", "Bahubali The Conclusion"], year: 2017, diff: "easy", actor: "Prabhas & Anushka Shetty", director: "S.S. Rajamouli", character: "Mahendra Baahubali & Kattappa", genre: "Epic Action", emojis: "🗡️ 🐘 👑 🔥", clue: "Answers the famous question 'Why did Kattappa kill Baahubali?' as a prince avenges his father against Bhallaladeva." },
+      { title: "RRR", alt: ["Roudram Ranam Rudhiram"], year: 2022, diff: "easy", actor: "NTR Jr & Ram Charan", director: "S.S. Rajamouli", character: "Komaram Bheem & Alluri Sitarama Raju", genre: "Period Action", emojis: "🔥 🌊 🐅 🤝", clue: "A fictionalized tale of two real-life Indian revolutionaries who become best friends while fighting British colonial rule in the 1920s." },
+      { title: "Pushpa: The Rise", alt: ["Pushpa", "Pushpa 1", "Pushpa The Rise"], year: 2021, diff: "easy", actor: "Allu Arjun & Rashmika Mandanna", director: "Sukumar", character: "Pushpa Raj", genre: "Action Drama", emojis: "🪓 🪵 🚛 💰", clue: "A coolie rises through the ranks of a red sandalwood smuggling syndicate in Seshachalam forests with the catchphrase 'Thaggede Le'." },
+      { title: "Magadheera", alt: ["Magadhira"], year: 2009, diff: "easy", actor: "Ram Charan & Kajal Aggarwal", director: "S.S. Rajamouli", character: "Kala Bhairava / Harsha", genre: "Fantasy Action", emojis: "🐎 ⚔️ ⏳ ❤️", clue: "A fearless warrior and a princess separated by betrayal in 1609 reincarnate 400 years later to reunite and defeat their enemy." },
+      { title: "Eega", alt: ["Iga"], year: 2012, diff: "easy", actor: "Nani, Samantha & Sudeep", director: "S.S. Rajamouli", character: "Jani / The Housefly", genre: "Fantasy Action", emojis: "🪰 😡 💥 💘", clue: "Murdered by a ruthless industrialist obsessed with his lover, a young man is reincarnated as a housefly to seek revenge." },
+      { title: "Arjun Reddy", alt: [], year: 2017, diff: "easy", actor: "Vijay Deverakonda & Shalini Pandey", director: "Sandeep Reddy Vanga", character: "Dr. Arjun Reddy Deshmukh", genre: "Romantic Drama", emojis: "🩺 🏍️ 💔 🥃", clue: "A brilliant yet hot-headed house surgeon spirals into self-destruction after the woman he fiercely loves is forced to marry someone else." },
+      { title: "Ala Vaikunthapurramuloo", alt: ["AVPL", "Ala Vaikuntapuramlo", "Ala Vaikunthapuramlo"], year: 2020, diff: "easy", actor: "Allu Arjun & Pooja Hegde", director: "Trivikram Srinivas", character: "Bantu", genre: "Family Action", emojis: "👶 🔄 🏢 🕺", clue: "Switched at birth with a millionaire's son, a witty middle-class youth grows up neglected by his father until fate brings him into the mansion." },
+      { title: "Rangasthalam", alt: [], year: 2018, diff: "easy", actor: "Ram Charan & Samantha", director: "Sukumar", character: "Chitti Babu", genre: "Period Drama", emojis: "👂 🚜 🌾 🗳️", clue: "Set in a 1980s Godavari village, a cheerful partially deaf boat-motor mechanic joins his elder brother to challenge a tyrannical village president." },
+      { title: "Sita Ramam", alt: ["Seetha Ramam"], year: 2022, diff: "easy", actor: "Dulquer Salmaan & Mrunal Thakur", director: "Hanu Raghavapudi", character: "Lieutenant Ram & Sita Mahalakshmi", genre: "Period Romance", emojis: "✉️ ❄️ 🪖 ❤️", clue: "An orphan Indian Army officer stationed in Kashmir receives anonymous love letters, sparking a timeless romance delivered decades later." },
+      { title: "Kalki 2898 AD", alt: ["Kalki", "Kalki 2898"], year: 2024, diff: "easy", actor: "Prabhas, Amitabh Bachchan & Deepika Padukone", director: "Nag Ashwin", character: "Bhairava & Ashwatthama", genre: "Sci-Fi Mythological", emojis: "🚀 🤖 🏹 🏜️", clue: "In a post-apocalyptic dystopian city called Kasi, a bounty hunter hunts a pregnant fugitive protected by an immortal Mahabharata warrior." },
+      { title: "Pokiri", alt: [], year: 2006, diff: "easy", actor: "Mahesh Babu & Ileana", director: "Puri Jagannadh", character: "Pandu / Krishna Manohar IPS", genre: "Action Thriller", emojis: "🕶️ 🔫 👮‍♂️ 💥", clue: "A ruthless street thug works for rival underworld dons in Hyderabad while hiding a shocking secret about his true identity." },
+      { title: "Athadu", alt: [], year: 2005, diff: "easy", actor: "Mahesh Babu & Trisha", director: "Trivikram Srinivas", character: "Nanda Gopal / Pardhu", genre: "Action Drama", emojis: "🎯 🚂 🏡 🕵️", clue: "Framed for a politician's assassination, a professional sharpshooter takes on the identity of a missing man in a loving rural family." },
+      { title: "Attarintiki Daredi", alt: ["Atharintiki Daredi"], year: 2013, diff: "easy", actor: "Pawan Kalyan & Samantha", director: "Trivikram Srinivas", character: "Gautham Nanda / Siddhu", genre: "Family Comedy", emojis: "🚗 👵 🏠 💼", clue: "A wealthy heir disguises himself as a car driver in his estranged aunt's household to mend a bitter family rift for his grandfather." },
+      { title: "Gabbar Singh", alt: [], year: 2012, diff: "easy", actor: "Pawan Kalyan & Shruti Haasan", director: "Harish Shankar", character: "Venkataratnam Naidu", genre: "Action Comedy", emojis: "👮‍♂️ 🕶️ 🔫 🎶", clue: "A fearless, quirky police inspector takes charge of Kondaveedu town and locks horns with a corrupt local strongman named Siddhappa." },
+      { title: "Srimanthudu", alt: [], year: 2015, diff: "easy", actor: "Mahesh Babu & Shruti Haasan", director: "Koratala Siva", character: "Harsha Vardhan", genre: "Social Drama", emojis: "🚲 🌾 🏡 🤝", clue: "A multi-billionaire's son turns down his family empire to adopt a backward village named Devarakota and transform its people's lives." },
+      { title: "Bharat Ane Nenu", alt: ["Bharath Ane Nenu"], year: 2018, diff: "easy", actor: "Mahesh Babu & Kiara Advani", director: "Koratala Siva", character: "Bharat Ram", genre: "Political Drama", emojis: "🏛️ 🇮🇳 👔 ⚖️", clue: "An Oxford graduate unexpectedly becomes the Chief Minister of Andhra Pradesh after his father's death and shakes up corrupt politics." },
+      { title: "Mirchi", alt: [], year: 2013, diff: "easy", actor: "Prabhas & Anushka Shetty", director: "Koratala Siva", character: "Jai", genre: "Action Family", emojis: "🌶️ ⚔️ 🕊️ 🌧️", clue: "An architect returns from Italy to win over a rival faction family with love and peace, hiding his own violent past." },
+      { title: "Bommarillu", alt: [], year: 2006, diff: "easy", actor: "Siddharth & Genelia D'Souza", director: "Bhaskar", character: "Siddhu & Hasini", genre: "Romantic Comedy", emojis: "🧸 👨‍👦 🍨 ❤️", clue: "A young man controlled every step of the way by his overprotective father falls for a bubbly, free-spirited girl." },
+      { title: "Arya", alt: [], year: 2004, diff: "easy", actor: "Allu Arjun & Anuradha Mehta", director: "Sukumar", character: "Arya", genre: "Romantic Action", emojis: "💘 🎓 🏃‍♂️ 🌹", clue: "A carefree college student declares unconditional one-sided love for Geetha, even when she is dating the campus bully Ajay." },
+      { title: "Geetha Govindam", alt: [], year: 2018, diff: "easy", actor: "Vijay Deverakonda & Rashmika Mandanna", director: "Parasuram", character: "Vijay Govind & Geetha", genre: "Romantic Comedy", emojis: "🚌 📚 💍 😅", clue: "A decent young lecturer gets into a hilarious misunderstanding with a fiery woman on an overnight bus trip—only to find she's his sister's groom's sister." },
+      { title: "Mahanati", alt: [], year: 2018, diff: "easy", actor: "Keerthy Suresh & Dulquer Salmaan", director: "Nag Ashwin", character: "Savitri & Gemini Ganesan", genre: "Biographical Drama", emojis: "🎬 🎥 🌟 🎭", clue: "A poignant biographical drama chronicling the extraordinary rise and tragic personal struggles of legendary South Indian actress Savitri." },
+      { title: "Jersey", alt: [], year: 2019, diff: "easy", actor: "Nani & Shraddha Srinath", director: "Gowtam Tinnanuri", character: "Arjun & Nani", genre: "Sports Drama", emojis: "🏏 🚂 👨‍👦 🏆", clue: "A talented but failed 36-year-old cricketer decides to return to the Ranji Trophy team solely to fulfill his young son's wish for an Indian team jersey." },
+      { title: "Fidaa", alt: [], year: 2017, diff: "easy", actor: "Varun Tej & Sai Pallavi", director: "Sekhar Kammula", character: "Varun & Bhanumathi", genre: "Romantic Drama", emojis: "🌾 🚜 💃 🇺🇸", clue: "An NRI medical student visits Banswada in Telangana for his brother's wedding and falls for the bride's fiercely independent younger sister." },
+      { title: "Jathi Ratnalu", alt: ["Jaathi Ratnalu"], year: 2021, diff: "easy", actor: "Naveen Polishetty, Priyadarshi & Rahul Ramakrishna", director: "Anudeep KV", character: "Jogipet Srikanth, Sekhar & Ravi", genre: "Comedy", emojis: "😂 👔 🏛️ 🚓", clue: "Three clueless small-town friends move to Hyderabad for white-collar jobs and hilariously land in jail as prime suspects in a minister's murder attempt." },
+      { title: "Dookudu", alt: [], year: 2011, diff: "easy", actor: "Mahesh Babu & Samantha", director: "Srinu Vaitla", character: "Ajay Kumar", genre: "Action Comedy", emojis: "👮‍♂️ 🎥 🎭 💥", clue: "A daring police officer stages an elaborate fake reality—including a mock legislative assembly—so his coma-awakened father won't suffer another shock." },
+      { title: "Race Gurram", alt: [], year: 2014, diff: "easy", actor: "Allu Arjun & Shruti Haasan", director: "Surender Reddy", character: "Lucky & Ram", genre: "Action Comedy", emojis: "🐎 🚓 💊 😂", clue: "Two bickering brothers—one a laid-back youth, the other a sincere IPS officer—unite against a ruthless gangster-turned-politician Siva Reddy." },
+      { title: "Sarrainodu", alt: [], year: 2016, diff: "easy", actor: "Allu Arjun & Rakul Preet Singh", director: "Boyapati Srinu", character: "Gana", genre: "Mass Action", emojis: "💪 ⚖️ 🥊 🔥", clue: "An ex-army hothead takes the law into his own hands to punish criminals who escape the courts, clashing with a powerful MLA's son." },
+      { title: "Janatha Garage", alt: [], year: 2016, diff: "easy", actor: "NTR Jr & Mohanlal", director: "Koratala Siva", character: "Anand & Sathyam", genre: "Action Drama", emojis: "🔧 🌳 🚗 ⚖️", clue: "An environmental activist joins forces with his estranged uncle who runs a Mumbai automobile workshop that secretly delivers justice to the oppressed." },
+      { title: "Khaidi No. 150", alt: ["Khaidi No 150", "Khaidi 150"], year: 2017, diff: "easy", actor: "Chiranjeevi & Kajal Aggarwal", director: "V.V. Vinayak", character: "Kaththi Seenu & Konidela Sivasankara Vara Prasad", genre: "Action Drama", emojis: "⛓️ 🌾 💧 ✊", clue: "An escaped convict assumes the identity of his lookalike social activist to fight a corporate giant stealing village farmers' water." },
+      { title: "Indra", alt: [], year: 2002, diff: "easy", actor: "Chiranjeevi & Sonali Bendre", director: "B. Gopal", character: "Indrasena Reddy / Shankar Narayana", genre: "Action Drama", emojis: "🏜️ 💧 ⚔️ 👑", clue: "A noble Rayalaseema faction leader sacrifices his status to live quietly as a cab driver in Varanasi until duty calls him back." },
+      { title: "Tagore", alt: [], year: 2003, diff: "easy", actor: "Chiranjeevi & Jyothika", director: "V.V. Vinayak", character: "Ravindranath Tagore", genre: "Vigilante Action", emojis: "🎓 🩺 ⚖️ 🎭", clue: "A college professor forms an Anti-Corruption Force with his former students to kidnap and punish the most corrupt government officials." },
+      { title: "Sye", alt: [], year: 2004, diff: "easy", actor: "Nithiin & Genelia D'Souza", director: "S.S. Rajamouli", character: "Prithvi & Shashank", genre: "Sports Action", emojis: "🏉 🎓 🏆 💪", clue: "Two rival college gangs unite to beat a dreaded mafia don's team in an intense game of rugby to reclaim their college campus." },
+      { title: "Vikramarkudu", alt: [], year: 2006, diff: "easy", actor: "Ravi Teja & Anushka Shetty", director: "S.S. Rajamouli", character: "Athili Sathi Babu & ASP Vikram Singh Rathore", genre: "Action Drama", emojis: "👮‍♂️ 🧔‍♂️ 💥 🚂", clue: "A small-time thief is mistaken for a deceased daredevil IPS officer by a little girl, leading him to confront Chambal's deadliest gang." },
+      { title: "Chatrapathi", alt: [], year: 2005, diff: "easy", actor: "Prabhas & Shriya Saran", director: "S.S. Rajamouli", character: "Sivaji / Chatrapathi", genre: "Action Drama", emojis: "🌊 ⚓ 💪 🔥", clue: "Separated from his mother and jealous stepbrother while fleeing Sri Lanka, a fearless young man becomes the savior of bonded dockworkers in Vizag." },
+      { title: "Salaar: Part 1 - Ceasefire", alt: ["Salaar", "Salaar Part 1", "Salaar Ceasefire"], year: 2023, diff: "easy", actor: "Prabhas & Prithviraj Sukumaran", director: "Prashanth Neel", character: "Deva & Varadha", genre: "Action Thriller", emojis: "🔫 🖤 🤝 🏰", clue: "When a tribal prince faces a deadly coup in the fortified city-state of Khansaar, he summons his fiercely loyal childhood friend Deva." },
+      { title: "Hanu-Man", alt: ["Hanuman", "Hanu Man"], year: 2024, diff: "easy", actor: "Teja Sajja & Amritha Aiyer", director: "Prasanth Varma", character: "Hanumanthu", genre: "Superhero Action", emojis: "🐒 💎 ⚡ 🦸", clue: "A petty thief in the fictional village of Anjanadri gains divine superpowers from a mystical gem linked to Lord Hanuman." },
+      { title: "Devara: Part 1", alt: ["Devara", "Devara Part 1"], year: 2024, diff: "easy", actor: "NTR Jr, Janhvi Kapoor & Saif Ali Khan", director: "Koratala Siva", character: "Devara & Vara", genre: "Action Drama", emojis: "🌊 🦈 ⚔️ 🔥", clue: "A fierce protector of four coastal villages known as the Red Sea outlaws smuggling, prompting a bloody betrayal by his own ally Bhaira." },
+      { title: "Pushpa 2: The Rule", alt: ["Pushpa 2", "Pushpa The Rule"], year: 2024, diff: "easy", actor: "Allu Arjun & Fahadh Faasil", director: "Sukumar", character: "Pushpa Raj & Bhanwar Singh Shekhawat", genre: "Action Drama", emojis: "🪓 👑 🪵 🌏", clue: "Now heading an international red sandalwood syndicate, Pushpa Raj clashes with vengeful SP Shekhawat and political powerbrokers." },
+      { title: "Karthikeya 2", alt: ["Karthikeya II"], year: 2022, diff: "easy", actor: "Nikhil Siddhartha & Anupama Parameswaran", director: "Chandoo Mondeti", character: "Dr. Karthikeya", genre: "Mystery Adventure", emojis: "🦚 🏺 🗺️ ❄️", clue: "A skeptical doctor sets out on a perilous quest across Dwarka and the Himalayas to uncover a mystical anklet belonging to Lord Krishna." },
+
+      // MEDIUM (45)
+      { title: "Seethamma Vakitlo Sirimalle Chettu", alt: ["SVSC", "Seethamma Vakitlo"], year: 2013, diff: "medium", actor: "Venkatesh & Mahesh Babu", director: "Srikanth Addala", character: "Peddodu & Chinnodu", genre: "Family Drama", emojis: "🌸 🏡 🤝 👨‍👩‍👦‍👦", clue: "Two contrasting brothers—one brooding and jobless, the other charming and carefree—navigate ego, love, and middle-class family bonds." },
+      { title: "Aravinda Sametha Veera Raghava", alt: ["ASVR", "Aravinda Sametha"], year: 2018, diff: "medium", actor: "NTR Jr & Pooja Hegde", director: "Trivikram Srinivas", character: "Veera Raghava Reddy", genre: "Action Drama", emojis: "⚔️ 🕊️ 🏜️ ❤️", clue: "After losing his father in a brutal Rayalaseema faction ambush, a London-returned youth chooses peace over endless bloodshed." },
+      { title: "Oopiri", alt: [], year: 2016, diff: "medium", actor: "Nagarjuna & Karthi", director: "Vamshi Paidipally", character: "Vikramaditya & Seenu", genre: "Comedy Drama", emojis: "♿ 🎨 🚗 🤝", clue: "A wealthy quadriplegic billionaire hires a street-smart ex-convict as his caretaker, sparking an unlikely, life-affirming friendship." },
+      { title: "Manam", alt: [], year: 2014, diff: "medium", actor: "ANR, Nagarjuna & Naga Chaitanya", director: "Vikram Kumar", character: "Nageswara Rao, Seetharam & Bittu", genre: "Fantasy Drama", emojis: "🕰️ 🔄 👨‍👩‍👦 🎂", clue: "Three generations of the Akkineni family star in a heartwarming tale of reincarnation where a son tries to reunite his parents across lifetimes." },
+      { title: "Pelli Choopulu", alt: [], year: 2016, diff: "medium", actor: "Vijay Deverakonda & Ritu Varma", director: "Tharun Bhascker", character: "Prashanth & Chitra", genre: "Rom-Com", emojis: "🍛 🚐 💍 👩‍🍳", clue: "Locked in a room during a matchmaking meeting, an unambitious aspiring chef and an ambitious MBA graduate end up starting a food truck together." },
+      { title: "Evaru", alt: [], year: 2019, diff: "medium", actor: "Adivi Sesh & Regina Cassandra", director: "Venkat Ramji", character: "Vikram Vasudev & Sameera", genre: "Crime Thriller", emojis: "🕵️‍♂️ ⛰️ 🔫 🔍", clue: "A corrupt cop investigates a woman who claims she shot a senior police officer in self-defense, uncovering layers of deceit in Coonoor." },
+      { title: "Goodachari", alt: [], year: 2018, diff: "medium", actor: "Adivi Sesh & Sobhita Dhulipala", director: "Sashi Kiran Tikka", character: "Arjun Kumar / Gopi", genre: "Spy Thriller", emojis: "🕶️ 🕵️ 🔫 🇮🇳", clue: "Framed for killing his own superiors on the day he is inducted into India's secret Trinetra agency, a young spy goes rogue to clear his name." },
+      { title: "Kshanam", alt: [], year: 2016, diff: "medium", actor: "Adivi Sesh & Adah Sharma", director: "Ravikanth Perepu", character: "Rishi & Swetha", genre: "Mystery Thriller", emojis: "👧 🔍 ⏳ 🕵️‍♂️", clue: "An investment banker returns from the US when his ex-girlfriend begs him to find her missing daughter—whom everyone else claims never existed." },
+      { title: "C/o Kancharapalem", alt: ["Care of Kancharapalem", "C o Kancharapalem"], year: 2018, diff: "medium", actor: "Subba Rao & Radha Bessey", director: "Venkatesh Maha", character: "Raju & Radha", genre: "Anthology Drama", emojis: "🏘️ 💌 ⏳ ❤️", clue: "Four unconventional love stories spanning different age groups unfold in a Visakhapatnam neighborhood before converging in a twist." },
+      { title: "Shatamanam Bhavati", alt: ["Sathamanam Bhavati"], year: 2017, diff: "medium", actor: "Sharwanand & Anupama Parameswaran", director: "Satish Vegesna", character: "Raju & Nithya", genre: "Family Drama", emojis: "🏡 🌾 👴👵 🎊", clue: "To bring his busy children and grandchildren back to their ancestral village for Sankranti, an elderly grandfather fakes a divorce." },
+      { title: "Nuvvu Naaku Nachav", alt: ["NNN", "Nuvvu Naku Nachav"], year: 2001, diff: "medium", actor: "Venkatesh & Aarthi Agarwal", director: "K. Vijaya Bhaskar", character: "Venky & Nandini", genre: "Romantic Comedy", emojis: "🏡 💍 😂 ❤️", clue: "An unemployed graduate stays at his father's best friend's house for a job interview and secretly falls for his already-engaged daughter." },
+      { title: "Malliswari", alt: [], year: 2004, diff: "medium", actor: "Venkatesh & Katrina Kaif", director: "K. Vijaya Bhaskar", character: "Prasad & Malliswari", genre: "Romantic Comedy", emojis: "🏦 👑 📸 ❤️", clue: "A clumsy 35-year-old bank clerk still looking for a bride crosses paths with a runaway royal heiress whose greedy relatives are after her inheritance." },
+      { title: "Khaleja", alt: [], year: 2010, diff: "medium", actor: "Mahesh Babu & Anushka Shetty", director: "Trivikram Srinivas", character: "Alluri Seetharama Raju", genre: "Action Comedy", emojis: "🚕 🏜️ ⚡ 🙏", clue: "A sarcastic Hyderabad cab driver stranded in a drought-hit Pali village is hailed as a prophesied saviour by the locals." },
+      { title: "Julayi", alt: [], year: 2012, diff: "medium", actor: "Allu Arjun & Ileana", director: "Trivikram Srinivas", character: "Ravindra Narayan", genre: "Action Comedy", emojis: "🏦 💰 🧠 🕵️‍♂️", clue: "A street-smart math genius foils a massive 1,500-crore bank heist and enters a high-stakes cat-and-mouse battle with mastermind Bittu." },
+      { title: "S/O Satyamurthy", alt: ["Son of Satyamurthy", "S O Satyamurthy"], year: 2015, diff: "medium", actor: "Allu Arjun & Samantha", director: "Trivikram Srinivas", character: "Viraj Anand", genre: "Family Drama", emojis: "⚖️ 👨‍👦 💒 💎", clue: "After his billionaire father dies in an accident leaving behind massive debts, a spoiled son gives up his wealth to uphold his father's values." },
+      { title: "Nannaku Prematho", alt: [], year: 2016, diff: "medium", actor: "NTR Jr & Rakul Preet Singh", director: "Sukumar", character: "Abhiram", genre: "Action Thriller", emojis: "👨‍👦 🧠 🇬🇧 🦋", clue: "A brilliant London-based youth plays mind games to ruin a ruthless tycoon within 30 days as a final tribute to his dying father." },
+      { title: "Temper", alt: [], year: 2015, diff: "medium", actor: "NTR Jr & Kajal Aggarwal", director: "Puri Jagannadh", character: "Inspector Daya", genre: "Action Drama", emojis: "👮‍♂️ 💰 ⚖️ 🔥", clue: "A shamelessly corrupt police officer undergoes a powerful moral transformation after witnessing a heinous crime go unpunished." },
+      { title: "Simhadri", alt: [], year: 2003, diff: "medium", actor: "NTR Jr & Bhumika Chawla", director: "S.S. Rajamouli", character: "Simhadri / Singamalai", genre: "Mass Action", emojis: "🦁 ⚔️ 🐘 🔥", clue: "A gentle, loyal servant to a Visakhapatnam landlord reveals a ferocious past as a feared protector in Kerala called Singamalai." },
+      { title: "Yamadonga", alt: [], year: 2007, diff: "medium", actor: "NTR Jr & Mohan Babu", director: "S.S. Rajamouli", character: "Raja & Yama Dharma Raju", genre: "Socio-Fantasy", emojis: "😈 ⚖️ 🏺 🎶", clue: "An arrogant orphan thief ends up in Yamalokam prematurely and steals Lord Yama's magical noose to win back his life and love." },
+      { title: "Bhadra", alt: [], year: 2005, diff: "medium", actor: "Ravi Teja & Meera Jasmine", director: "Boyapati Srinu", character: "Bhadra & Anu", genre: "Action Drama", emojis: "🤝 ⚔️ 🌾 🔥", clue: "A loyal friend protects his best buddy's sister from violent faction rivals in Anantapur, silently harboring love for her." },
+      { title: "Kick", alt: [], year: 2009, diff: "medium", actor: "Ravi Teja & Ileana", director: "Surender Reddy", character: "Kalyan", genre: "Action Comedy", emojis: "⚡ 💰 😂 🕵️‍♂️", clue: "An adrenaline junkie who quits every job the moment it stops giving him a 'kick' becomes a daring high-profile Robin Hood thief in Malaysia." },
+      { title: "Mirapakay", alt: [], year: 2011, diff: "medium", actor: "Ravi Teja & Richa Gangopadhyay", director: "Harish Shankar", character: "Rishi", genre: "Action Comedy", emojis: "🌶️ 🎓 👮‍♂️ 💥", clue: "An undercover cop goes back to college posing as a Hindi lecturer to trap the daughter of a notorious underworld don." },
+      { title: "Darling", alt: [], year: 2010, diff: "medium", actor: "Prabhas & Kajal Aggarwal", director: "A. Karunakaran", character: "Prabha & Nandini", genre: "Romantic Comedy", emojis: "🍫 🇨🇭 💌 ❤️", clue: "To escape an unwanted marriage with a gangster's daughter, a young man spins an elaborate fictional love story set in Switzerland." },
+      { title: "Mr. Perfect", alt: ["Mr Perfect"], year: 2011, diff: "medium", actor: "Prabhas & Kajal Aggarwal", director: "Dasaradh", character: "Vicky & Priya", genre: "Romantic Family", emojis: "🎮 ✈️ 🏡 ❤️", clue: "A stubborn gaming designer who refuses to compromise for anyone breaks off his engagement, only to learn the true meaning of love later." },
+      { title: "Varsham", alt: [], year: 2004, diff: "medium", actor: "Prabhas & Trisha", director: "Sobhan", character: "Venkat & Shailaja", genre: "Romantic Action", emojis: "🌧️ 🚂 💃 ❤️", clue: "Two strangers fall in love every time it rains, but her greedy father tries to marry her off to a ruthless faction leader named Bhadranna." },
+      { title: "Tholi Prema", alt: [], year: 1998, diff: "medium", actor: "Pawan Kalyan & Keerthi Reddy", director: "A. Karunakaran", character: "Balu & Anu", genre: "Romantic Drama", emojis: "🌧️ 🏰 💘 🎶", clue: "A carefree young man falls deeply in love at first sight on a rainy evening and spends months searching for his mystery girl." },
+      { title: "Kushi", alt: ["Khushi"], year: 2001, diff: "medium", actor: "Pawan Kalyan & Bhumika Chawla", director: "S.J. Suryah", character: "Siddhartha Roy & Madhumathi", genre: "Romantic Comedy", emojis: "🎓 🧣 💢 ❤️", clue: "Two egoistic college classmates become best friends while helping each other's friends elope, refusing to admit their love for one another." },
+      { title: "Jalsa", alt: [], year: 2008, diff: "medium", actor: "Pawan Kalyan & Ileana", director: "Trivikram Srinivas", character: "Sanjay Sahu", genre: "Action Comedy", emojis: "🌳 🔫 😂 ❤️", clue: "A witty youth hides a tragic past as a former Naxalite while finding himself caught in the love triangle of a corrupt cop's two daughters." },
+      { title: "Happy Days", alt: [], year: 2007, diff: "medium", actor: "Varun Sandesh & Tamannaah", director: "Sekhar Kammula", character: "Chandu, Madhu, Tyson & Rajesh", genre: "Campus Drama", emojis: "🎓 💻 🎶 🤝", clue: "Follows four years of friendship, heartbreak, ragging, and unforgettable memories of eight engineering students at CBIT." },
+      { title: "Anand", alt: [], year: 2004, diff: "medium", actor: "Raja & Kamalinee Mukherjee", director: "Sekhar Kammula", character: "Anand & Roopa", genre: "Romantic Drama", emojis: "☕ 🏡 🌧️ ❤️", clue: "Guilty that his rich family caused the tragedy of an orphan woman's wedding, a kind-hearted man moves in next door to secretly help her." },
+      { title: "Godavari", alt: [], year: 2006, diff: "medium", actor: "Sumanth & Kamalinee Mukherjee", director: "Sekhar Kammula", character: "Sreeram & Seetha", genre: "Romantic Drama", emojis: "🚢 🌊 🐶 ❤️", clue: "Two disillusioned strangers board a scenic river cruise to Bhadrachalam and discover love amidst the tranquil waters." },
+      { title: "Leader", alt: [], year: 2010, diff: "medium", actor: "Rana Daggubati & Richa Gangopadhyay", director: "Sekhar Kammula", character: "Arjun Prasad", genre: "Political Drama", emojis: "🏛️ 🗳️ 🇮🇳 ⚖️", clue: "After his Chief Minister father is assassinated, a US-returned young man steps into murky state politics determined to fulfill his father's dream." },
+      { title: "Arundhati", alt: [], year: 2009, diff: "medium", actor: "Anushka Shetty & Sonu Sood", director: "Kodi Ramakrishna", character: "Arundhati / Jejamma & Pasupathi", genre: "Fantasy Horror", emojis: "🏰 👻 🗡️ 🕯️", clue: "A brave young woman visiting her ancestral Gadwal fort discovers she is the reincarnation of Jejamma, destined to stop the evil spirit Pasupathi." },
+      { title: "Bhaagamathie", alt: ["Bhagamathie"], year: 2018, diff: "medium", actor: "Anushka Shetty", director: "G. Ashok", character: "Chanchala IAS", genre: "Horror Thriller", emojis: "🏚️ 👻 ⚖️ 🔨", clue: "An upright IAS officer is secretly interrogated inside a supposedly haunted bungalow to extract evidence against a powerful minister." },
+      { title: "Vedam", alt: [], year: 2010, diff: "medium", actor: "Allu Arjun, Anushka & Manoj Manchu", director: "Krish", character: "Cable Raju, Saroja & Vivek", genre: "Anthology Drama", emojis: "🏥 💣 🧵 💔", clue: "Five strangers from completely different walks of life cross paths on New Year's Eve inside a hospital targeted by terrorists." },
+      { title: "Gamyam", alt: [], year: 2008, diff: "medium", actor: "Allari Naresh & Sharwanand", director: "Krish", character: "Gaali Seenu & Abhiram", genre: "Road Drama", emojis: "🏍️ 🛣️ 💔 🤝", clue: "A rich spoiled brat teams up with a street-smart motorcycle thief on a cross-country road trip in search of his lost love Janaki." },
+      { title: "Prasthanam", alt: [], year: 2010, diff: "medium", actor: "Sharwanand & Sai Kumar", director: "Deva Katta", character: "Mitra & Lokanath Naidu", genre: "Political Crime", emojis: "🏛️ 👨‍👦‍👦 🔫 ⚖️", clue: "A respected politician's legacy fractures when his stepson and reckless biological son clash over power, loyalty, and family secrets." },
+      { title: "Drushyam", alt: ["Dhrushyam"], year: 2014, diff: "medium", actor: "Venkatesh & Meena", director: "Sripriya", character: "Rambabu", genre: "Crime Thriller", emojis: "🎥 🚔 👨‍👩‍👧‍👧 🕳️", clue: "A cable TV operator uses clever movie-inspired alibis to protect his family after an accidental death involving a top police officer's son." },
+      { title: "Raja The Great", alt: [], year: 2017, diff: "medium", actor: "Ravi Teja & Mehreen Pirzada", director: "Anil Ravipudi", character: "Raja", genre: "Action Comedy", emojis: "🕶️ 🦯 🥋 😂", clue: "A blind yet extraordinarily skilled youth with razor-sharp senses is hired by his policewoman mother to protect a witness from a ruthless gangster." },
+      { title: "F2: Fun and Frustration", alt: ["F2", "Fun and Frustration"], year: 2019, diff: "medium", actor: "Venkatesh, Varun Tej & Tamannaah", director: "Anil Ravipudi", character: "Venky & Varun", genre: "Comedy", emojis: "💍 😤 ✈️ 😂", clue: "Two co-brothers driven crazy by their domineering wives escape to Europe seeking peace, only to cause hilarious chaos." },
+      { title: "Hi Nanna", alt: [], year: 2023, diff: "medium", actor: "Nani & Mrunal Thakur", director: "Shouryuv", character: "Viraj, Mahi & Yashna", genre: "Romantic Drama", emojis: "📸 👨‍👧 🌊 ❤️", clue: "A devoted single father raising a daughter with cystic fibrosis meets a young woman who insists on hearing the story of the child's mother." },
+      { title: "Dasara", alt: [], year: 2023, diff: "medium", actor: "Nani & Keerthy Suresh", director: "Srikanth Odela", character: "Dharani, Suri & Vennela", genre: "Period Action", emojis: "⛏️ 🥃 🔥 ⚔️", clue: "Set in the Singareni coal mines of Veerlapally, a shy alcoholic youth turns vengeful after his best friend is murdered on his wedding night." },
+      { title: "Major", alt: [], year: 2022, diff: "medium", actor: "Adivi Sesh & Saiee Manjrekar", director: "Sashi Kiran Tikka", character: "Major Sandeep Unnikrishnan", genre: "Biographical Action", emojis: "🪖 🏨 🇮🇳 🫡", clue: "Chronicles the inspiring life and supreme sacrifice of an NSG commando during the 2008 Taj Mahal Palace hotel terrorist attacks." },
+      { title: "Bimbisara", alt: [], year: 2022, diff: "medium", actor: "Nandamuri Kalyan Ram", director: "Mallidi Vassishta", character: "King Bimbisara & Devadatta", genre: "Time-Travel Action", emojis: "👑 🪞 ⏳ ⚔️", clue: "A ruthless 5th-century BC ruler of Trigartala is magically transported through a cursed mirror into modern-day Hyderabad." },
+      { title: "Brochevarevarura", alt: [], year: 2019, diff: "medium", actor: "Sree Vishnu & Nivetha Thomas", director: "Vivek Athreya", character: "Rocky, Rambo, Rahul & Mithra", genre: "Crime Comedy", emojis: "🎒 🎭 🚗 😂", clue: "Three slackers stage a fake kidnapping of their classical-dancer friend to squeeze money from her strict father, triggering a real kidnap tangle." },
+
+      // HARD (35)
+      { title: "Mayabazar", alt: ["Maya Bazar"], year: 1957, diff: "hard", actor: "NTR, ANR & S.V. Ranga Rao", director: "K.V. Reddy", character: "Ghatotkacha & Sasirekha", genre: "Mythological Classic", emojis: "🪄 🍛 🏰 🎭", clue: "In this 1957 landmark classic, mighty Ghatotkacha uses magical illusions to unite Sasirekha and Abhimanyu against the Kauravas." },
+      { title: "Sankarabharanam", alt: ["Shankarabharanam"], year: 1980, diff: "hard", actor: "J.V. Somayajulu & Manju Bhargavi", director: "K. Viswanath", character: "Sankara Sastry & Tulasi", genre: "Musical Drama", emojis: "🎼 🎤 🎻 🙏", clue: "A National Award-winning classic about an orthodox Carnatic maestro who shelters a devadasi woman and champions classical music against Western pop." },
+      { title: "Sagara Sangamam", alt: [], year: 1983, diff: "hard", actor: "Kamal Haasan & Jayaprada", director: "K. Viswanath", character: "Balakrishna & Madhavi", genre: "Musical Drama", emojis: "💃 🌊 📸 💔", clue: "A gifted classical dancer sidelined by tragedy turns into an alcoholic dance critic until a wealthy patron's daughter reignites his spirit." },
+      { title: "Swathi Muthyam", alt: ["Swati Mutyam"], year: 1986, diff: "hard", actor: "Kamal Haasan & Radhika", director: "K. Viswanath", character: "Sivayya & Lalitha", genre: "Drama Classic", emojis: "🤍 🐚 🥁 🙏", clue: "India's official Oscar entry in 1986 tells the touching story of an innocent autistic man who marries a young widow to give her dignity." },
+      { title: "Shiva", alt: ["Siva"], year: 1989, diff: "hard", actor: "Nagarjuna & Amala", director: "Ram Gopal Varma", character: "Shiva & Bhavani", genre: "Crime Action", emojis: "⛓️ 🚲 🎓 🔥", clue: "A revolutionary college student uses a cycle chain to stand up against violent campus politics and underworld gangster Bhavani." },
+      { title: "Geethanjali", alt: ["Gitanjali"], year: 1989, diff: "hard", actor: "Nagarjuna & Girija", director: "Mani Ratnam", character: "Prakash & Geethanjali", genre: "Romantic Drama", emojis: "⛰️ 🌫️ 💔 🎶", clue: "Set in misty Ooty, a terminally ill young man falls for a spirited girl who hides a heartbreaking secret of her own." },
+      { title: "Kshana Kshanam", alt: [], year: 1991, diff: "hard", actor: "Venkatesh & Sridevi", director: "Ram Gopal Varma", character: "Chandu & Satya", genre: "Road Thriller", emojis: "💰 🌲 🚌 🕵️‍♂️", clue: "A petty thief helps a hapless young woman escape through the Nallamala forests after bank robbers suspect she knows where their loot is hidden." },
+      { title: "Aditya 369", alt: ["Aditya369"], year: 1991, diff: "hard", actor: "Nandamuri Balakrishna & Mohini", director: "Singeetam Srinivasa Rao", character: "Sri Krishnadevaraya & Krishna Kumar", genre: "Sci-Fi Classic", emojis: "⏳ 🛸 👑 💎", clue: "Telugu cinema's first time-travel film sends a young man back to Emperor Krishnadevaraya's 16th-century court and forward to a post-nuclear future." },
+      { title: "Bhairava Dweepam", alt: [], year: 1994, diff: "hard", actor: "Nandamuri Balakrishna & Roja", director: "Singeetam Srinivasa Rao", character: "Vijay & Padma", genre: "Fantasy Folklore", emojis: "🏝️ 🧙‍♂️ 🐉 ⚔️", clue: "A brave young man ventures to a mysterious island filled with sorcerers and mythical creatures to rescue his kidnapped princess." },
+      { title: "Gundamma Katha", alt: [], year: 1962, diff: "hard", actor: "NTR, ANR & Suryakantham", director: "Kamalakara Kameswara Rao", character: "Anjaneyulu, Raja & Gundamma", genre: "Classic Comedy", emojis: "👵 🏡 🎭 😂", clue: "Two brothers tame an arrogant, wealth-obsessed stepmother while courting her daughters—one mistreated stepdaughter and one spoiled brat." },
+      { title: "Missamma", alt: [], year: 1955, diff: "hard", actor: "NTR, ANR & Savitri", director: "L.V. Prasad", character: "M.T. Rao & Mary", genre: "Classic Comedy", emojis: "🏫 👩‍🏫 📝 ❤️", clue: "Two unemployed graduates pretend to be a married couple to land high-paying teaching jobs in a wealthy zamindar's village school." },
+      { title: "Dana Veera Soora Karna", alt: ["Daana Veera Soora Karna", "DVSK"], year: 1977, diff: "hard", actor: "NTR & Nandamuri Balakrishna", director: "N.T. Rama Rao", character: "Karna, Duryodhana & Krishna", genre: "Mythological Epic", emojis: "🏹 ☀️ 👑 ⚔️", clue: "NTR famously played three iconic Mahabharata roles simultaneously in this grand retelling centered on Karna's tragic loyalty to Duryodhana." },
+      { title: "Ninne Pelladata", alt: ["Ninne Pelladatha"], year: 1996, diff: "hard", actor: "Nagarjuna & Tabu", director: "Krishna Vamsi", character: "Seenu & Mahalakshmi", genre: "Family Romance", emojis: "✈️ 👨‍👩‍👧‍👦 💍 🎶", clue: "A jovial pilot living in a huge joint family falls for an estranged cousin, sparking playful battles to unite their feuding relatives." },
+      { title: "Murari", alt: [], year: 2001, diff: "hard", actor: "Mahesh Babu & Sonali Bendre", director: "Krishna Vamsi", character: "Murari & Vasundhara", genre: "Supernatural Family", emojis: "🔱 ⏳ 💒 🙏", clue: "Every 48 years, a curse claims the life of a male heir in a zamindar family—and the playful grandson is next unless he overcomes it." },
+      { title: "Okkadu", alt: [], year: 2003, diff: "hard", actor: "Mahesh Babu & Bhumika Chawla", director: "Gunasekhar", character: "Ajay Varma & Swapna", genre: "Action Romance", emojis: "🏃‍♂️ 🗼 🕌 ❤️", clue: "A national kabaddi player visiting Kurnool rescues a young woman from ruthless factionist Obul Reddy and hides her in Old City Hyderabad." },
+      { title: "Nuvvostanante Nenoddantana", alt: ["NVNV", "Nuvvosthanante Nenoddantana"], year: 2005, diff: "hard", actor: "Siddharth & Trisha", director: "Prabhu Deva", character: "Santosh & Siri", genre: "Romantic Drama", emojis: "🌾 🐄 👨‍🌾 ❤️", clue: "To prove himself worthy of a village girl's hand, a London-raised billionaire's son accepts her brother's challenge to farm the land successfully." },
+      { title: "Ashta Chamma", alt: ["Ashta Chemma"], year: 2008, diff: "hard", actor: "Nani & Swathi Reddy", director: "Mohan Krishna Indraganti", character: "Rambabu / Mahesh & Lavanya", genre: "Romantic Comedy", emojis: "🎲 📛 😂 ❤️", clue: "Obsessed with actor Mahesh Babu, a quirky girl refuses to marry anyone unless his name is Mahesh—inspired by Oscar Wilde's classic play." },
+      { title: "Ee Nagaraniki Emaindi", alt: ["ENE", "Ee Nagaraniki Emaindhi"], year: 2018, diff: "hard", actor: "Vishwak Sen & Sai Sushanth Reddy", director: "Tharun Bhascker", character: "Vivek, Karthik, Kaushik & Uppi", genre: "Buddy Comedy", emojis: "🎥 🍻 🏖️ 🚐", clue: "Four washed-up college friends reunite for a Goa trip and reluctantly enter a short-film competition to pay for a lost diamond ring." },
+      { title: "Agent Sai Srinivasa Athreya", alt: ["ASSA", "Agent Athreya"], year: 2019, diff: "hard", actor: "Naveen Polishetty & Shruti Sharma", director: "Swaroop RSJ", character: "Detective Athreya", genre: "Detective Comedy", emojis: "🔎 🚂 💀 🧠", clue: "An eccentric Nellore private detective hungry for big cases investigates unidentified dead bodies near railway tracks and uncovers a chilling conspiracy." },
+      { title: "Mallesham", alt: [], year: 2019, diff: "hard", actor: "Priyadarshi & Ananya Nagalla", director: "Raj Rachakonda", character: "Chintakindi Mallesham", genre: "Biographical Drama", emojis: "🧵 ⚙️ 🏆 🙏", clue: "Based on the true story of a Padma Shri-winning weaver from Telangana who invented the Asu machine to relieve his mother's hand pain." },
+      { title: "Sammohanam", alt: [], year: 2018, diff: "hard", actor: "Sudheer Babu & Aditi Rao Hydari", director: "Mohan Krishna Indraganti", character: "Vijay & Sameera", genre: "Romantic Drama", emojis: "🎨 🎬 📖 ❤️", clue: "A children's book illustrator who despises the film industry agrees to tutor a famous Bollywood actress for her Telugu dubbing." },
+      { title: "Mathu Vadalara", alt: [], year: 2019, diff: "hard", actor: "Sri Simha & Satya", director: "Ritesh Rana", character: "Babu Mohan & Yesu", genre: "Crime Comedy", emojis: "📦 💊 😱 😂", clue: "Two cash-strapped delivery boys get tangled in a bizarre drug racket and a dead body mystery after trying to skim a tip from a customer." },
+      { title: "Raja Vaaru Rani Gaaru", alt: ["Raja Varu Rani Garu"], year: 2019, diff: "hard", actor: "Kiran Abbavaram & Rahasya Gorak", director: "Ravi Kiran Kola", character: "Raja & Rani", genre: "Village Romance", emojis: "🌾 🚲 💌 😊", clue: "In a serene Konaseema village, a shy young man silently adores his childhood crush for years but struggles to confess his love." },
+      { title: "Uppena", alt: [], year: 2021, diff: "hard", actor: "Panja Vaisshnav Tej & Krithi Shetty", director: "Buchi Babu Sana", character: "Aasi & Sangeetha (Bebamma)", genre: "Romantic Drama", emojis: "🌊 🐟 💔 ⛵", clue: "A humble fisherman falls passionately in love with the daughter of a ruthless, caste-obsessed coastal landlord named Rayanam." },
+      { title: "Shyam Singha Roy", alt: [], year: 2021, diff: "hard", actor: "Nani & Sai Pallavi", director: "Rahul Sankrityan", character: "Shyam Singha Roy / Vasu", genre: "Period Drama", emojis: "🖋️ 🕯️ 🔄 🎥", clue: "An aspiring filmmaker accused of plagiarism discovers through past-life memories that he was a revolutionary 1970s Bengali writer." },
+      { title: "Ante Sundaraniki", alt: ["Ante Sundaraniki!"], year: 2022, diff: "hard", actor: "Nani & Nazriya Nazim", director: "Vivek Athreya", character: "Sundar & Leela", genre: "Rom-Com", emojis: "⛪ 🛕 ✈️ 😅", clue: "An orthodox Brahmin man and a Christian woman cook up hilarious lies about infertility and rituals to convince their families to let them marry." },
+      { title: "Virupaksha", alt: [], year: 2023, diff: "hard", actor: "Sai Dharam Tej & Samyuktha", director: "Karthik Dandu", character: "Surya & Nandini", genre: "Mystery Horror", emojis: "🌳 🕯️ 👁️ 😱", clue: "A series of eerie, inexplicable suicides grips the remote village of Rudravanam in the 1990s as a young visitor investigates the curse." },
+      { title: "Balagam", alt: [], year: 2023, diff: "hard", actor: "Priyadarshi & Kavya Kalyanram", director: "Venu Yeldandi", character: "Sailu & Komuraiah", genre: "Rural Drama", emojis: "🕊️ 👨‍👩‍👧‍👦 🥁 💔", clue: "When a family patriarch passes away in rural Telangana, bitter property quarrels erupt among his relatives—until a crow refuses to eat the ritual offering." },
+      { title: "Samajavaragamana", alt: [], year: 2023, diff: "hard", actor: "Sree Vishnu & Reba Monica John", director: "Ram Abbaraju", character: "Balu & Sarayu", genre: "Family Comedy", emojis: "🎟️ 🏠 🎓 😂", clue: "A multiplex box-office manager whose father is desperately chasing a degree falls for his paying guest, leading to an awkward family twist." },
+      { title: "DJ Tillu", alt: ["Dj Tillu"], year: 2022, diff: "hard", actor: "Siddhu Jonnalagadda & Neha Shetty", director: "Vimal Krishna", character: "Tillu & Radhika", genre: "Crime Comedy", emojis: "🎧 🎤 🔫 😂", clue: "A quirky small-time Hyderabad wedding DJ gets sucked into a bizarre murder cover-up by a mysterious woman he meets at a pub." },
+      { title: "Awe!", alt: ["Awe"], year: 2018, diff: "hard", actor: "Kajal Aggarwal, Nithya Menen & Nani", director: "Prasanth Varma", character: "Kali, Krish & A talking fish", genre: "Psychological Thriller", emojis: "🐠 🌳 🕰️ 🤯", clue: "Multiple surreal storylines—including a time-traveling scientist, a chef, a magician, and a talking fish—converge inside one café." },
+      { title: "Pellam Oorelithe", alt: ["Pellam Oorellithe"], year: 2003, diff: "hard", actor: "Srikanth & Venu", director: "S.V. Krishna Reddy", character: "Subbu & Raja", genre: "Comedy", emojis: "🧳 🚗 😂 🏠", clue: "Two henpecked husbands celebrate when their wives go out of town for a week, only to invite non-stop trouble home." },
+      { title: "Chantabbai", alt: [], year: 1986, diff: "hard", actor: "Chiranjeevi & Suhasini", director: "Jandhyala", character: "Panduranga Rao (James Pond)", genre: "Comedy Mystery", emojis: "🕵️‍♂️ 🔎 😂 📝", clue: "A hilariously incompetent detective calling himself 'James Pond' gets hired to track down a missing heir." },
+      { title: "Aha Naa Pellanta", alt: ["Aha Na Pellanta"], year: 1987, diff: "hard", actor: "Rajendra Prasad & Kota Srinivasa Rao", director: "Jandhyala", character: "Krishna Murthy & Lakshmipathi", genre: "Classic Comedy", emojis: "💸 💍 🐓 😂", clue: "To wed the daughter of a miserly millionaire who ties a live chicken above his rice plate just to smell curry, a suitor pretends to be even stingier." },
+      { title: "Nuvve Kavali", alt: [], year: 2000, diff: "hard", actor: "Tarun & Richa Pallod", director: "K. Vijaya Bhaskar", character: "Tarun & Madhu", genre: "Youth Romance", emojis: "🎓 💌 💔 ❤️", clue: "Childhood best friends reunite in college and refuse to admit they are falling in love until an arranged marriage forces their feelings out." }
+    ];
+
+    /* ============================================================
+       STATE & CONSTANTS
+       ============================================================ */
+    const STORAGE_KEY = "tollywoodGuessMaster_v1";
+    const QUESTIONS_PER_ROUND = 10;
+    const SECONDS_PER_QUESTION = 15;
+    const BASE_POINTS = 10;
+
+    const MODE_META = {
+      missing: { name: "Missing Letters", icon: "🔤" },
+      emoji:   { name: "Emoji Challenge", icon: "😎" },
+      clues:   { name: "Movie Clues", icon: "🕵️" },
+      expert:  { name: "Expert Challenge", icon: "🔥" }
+    };
+
+    let state = {
+      soundOn: true,
+      answerStyle: "choice", // "choice" | "type"
+      difficulty: "all",     // "all" | "easy" | "medium" | "hard"
+      currentMode: "missing",
+      questions: [],
+      qIndex: 0,
+      score: 0,
+      streak: 0,
+      bestRoundStreak: 0,
+      hintsUsedRound: 0,
+      timerLeft: SECONDS_PER_QUESTION,
+      timerId: null,
+      answered: false,
+      currentQReward: BASE_POINTS,
+      currentHintsUsed: [],
+      revealedIndices: new Set(),
+      eliminatedOptions: new Set(),
+      roundHistory: []
+    };
+
+    /* ============================================================
+       LOCAL STORAGE HELPERS
+       ============================================================ */
+    function getDefaultStats() {
+      return {
+        gamesPlayed: 0,
+        totalCorrect: 0,
+        overallBest: 0,
+        bestStreak: 0,
+        modeBest: { missing: 0, emoji: 0, clues: 0, expert: 0 }
+      };
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultStats();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultStats(),
+          ...parsed,
+          modeBest: { ...getDefaultStats().modeBest, ...(parsed.modeBest || {}) }
+        };
+      } catch {
+        return getDefaultStats();
+      }
+    }
+
+    function saveStats(stats) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function renderHomeStats() {
+      const stats = loadStats();
+      document.getElementById("stat-games").textContent = stats.gamesPlayed;
+      document.getElementById("stat-best").textContent = stats.overallBest + " pts";
+      document.getElementById("stat-correct").textContent = stats.totalCorrect;
+      document.getElementById("stat-streak").textContent = stats.bestStreak;
+
+      document.getElementById("best-missing").textContent = `Best: ${stats.modeBest.missing}`;
+      document.getElementById("best-emoji").textContent = `Best: ${stats.modeBest.emoji}`;
+      document.getElementById("best-clues").textContent = `Best: ${stats.modeBest.clues}`;
+      document.getElementById("best-expert").textContent = `Best: ${stats.modeBest.expert}`;
+    }
+
+    /* ============================================================
+       SYNTHESIZED WEB AUDIO SOUND EFFECTS
+       ============================================================ */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = "sine", vol = 0.08, delay = 0) {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    const sfx = {
+      click:   () => playTone(520, 0.07, "triangle", 0.06),
+      tick:    () => playTone(880, 0.06, "sine", 0.05),
+      hint:    () => { playTone(660, 0.1, "sine", 0.07); playTone(880, 0.12, "sine", 0.06, 0.08); },
+      correct: () => { playTone(523.25, 0.12, "triangle", 0.09); playTone(659.25, 0.12, "triangle", 0.09, 0.09); playTone(783.99, 0.22, "triangle", 0.1, 0.18); },
+      wrong:   () => { playTone(220, 0.16, "sawtooth", 0.06); playTone(165, 0.24, "sawtooth", 0.06, 0.12); },
+      finish:  () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.22, "triangle", 0.09, i * 0.11)); }
+    };
+
+    /* ============================================================
+       CONFETTI EFFECT
+       ============================================================ */
+    function launchConfetti(count = 60) {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#ffb800", "#ff2e93", "#00e5c3", "#00c2ff", "#9d4edd", "#ffffff"];
+      const particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        w: 7 + Math.random() * 6,
+        h: 5 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 5,
+        vy: 3 + Math.random() * 5,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 115) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* ============================================================
+       UTILITY FUNCTIONS: SHUFFLE, MASKING, FUZZY MATCH
+       ============================================================ */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function countLetters(title) {
+      return (title.match(/[A-Za-z]/g) || []).length;
+    }
+
+    function getLetterIndices(title) {
+      const indices = [];
+      for (let i = 0; i < title.length; i++) {
+        if (/[A-Za-z]/.test(title[i])) indices.push(i);
+      }
+      return indices;
+    }
+
+    function computeInitialRevealedIndices(title, mode) {
+      const letterIdx = getLetterIndices(title);
+      const total = letterIdx.length;
+      if (mode === "expert") {
+        // Show only 2–3 letters from long titles
+        const showCount = Math.random() < 0.5 ? 2 : 3;
+        return new Set(shuffleArray(letterIdx).slice(0, showCount));
+      } else {
+        // Missing Letters: hide 50%–70% of letters -> show 30%–50%
+        const minHide = Math.ceil(total * 0.5);
+        const maxHide = Math.floor(total * 0.7);
+        const hideCount = Math.floor(Math.random() * (maxHide - minHide + 1)) + minHide;
+        const showCount = Math.max(1, total - hideCount);
+        return new Set(shuffleArray(letterIdx).slice(0, showCount));
+      }
+    }
+
+    function normalizeTitle(str) {
+      return str
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function isGuessCorrect(userInput, movie) {
+      const cleanInput = normalizeTitle(userInput);
+      if (!cleanInput) return false;
+      const candidates = [movie.title, ...(movie.alt || [])];
+      for (const cand of candidates) {
+        const cleanCand = normalizeTitle(cand);
+        if (cleanInput === cleanCand) return true;
+        const maxTol = cleanCand.length <= 5 ? 0 : cleanCand.length <= 12 ? 2 : 3;
+        if (maxTol > 0 && levenshtein(cleanInput, cleanCand) <= maxTol) return true;
+      }
+      return false;
+    }
+
+    function buildChoicesForQuestion(targetMovie, mode) {
+      const others = MOVIES.filter((m) => m.title !== targetMovie.title);
+      let pool = others;
+
+      if (mode === "missing" || mode === "expert") {
+        const targetLen = countLetters(targetMovie.title);
+        const closeLen = others.filter((m) => Math.abs(countLetters(m.title) - targetLen) <= 6);
+        if (closeLen.length >= 3) pool = closeLen;
+      } else {
+        const sameDiff = others.filter((m) => m.diff === targetMovie.diff);
+        if (sameDiff.length >= 3) pool = sameDiff;
+      }
+
+      const distractors = shuffleArray(pool).slice(0, 3);
+      return shuffleArray([targetMovie, ...distractors]);
+    }
+
+    /* ============================================================
+       NAVIGATION & VIEW SWITCHING
+       ============================================================ */
+    function showView(viewId) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      document.getElementById("btn-nav-home").style.display = viewId === "view-home" ? "none" : "inline-flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      clearInterval(state.timerId);
+      state.timerId = null;
+      renderHomeStats();
+      showView("view-home");
+    }
+
+    /* ============================================================
+       GAME INITIALIZATION
+       ============================================================ */
+    function getEligibleMovies(mode) {
+      let pool = [...MOVIES];
+      if (mode === "expert") {
+        // Long movie titles (>= 14 letters)
+        pool = pool.filter((m) => countLetters(m.title) >= 14);
+        if (state.difficulty !== "all") {
+          const filtered = pool.filter((m) => m.diff === state.difficulty);
+          if (filtered.length >= QUESTIONS_PER_ROUND) pool = filtered;
+        }
+      } else if (state.difficulty !== "all") {
+        const filtered = pool.filter((m) => m.diff === state.difficulty);
+        if (filtered.length >= QUESTIONS_PER_ROUND) pool = filtered;
+      }
+      return shuffleArray(pool).slice(0, QUESTIONS_PER_ROUND);
+    }
+
+    function startRound(mode) {
+      sfx.click();
+      clearInterval(state.timerId);
+      state.currentMode = mode;
+      state.questions = getEligibleMovies(mode);
+      state.qIndex = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestRoundStreak = 0;
+      state.hintsUsedRound = 0;
+      state.roundHistory = [];
+
+      document.getElementById("hud-mode-name").textContent = `${MODE_META[mode].icon} ${MODE_META[mode].name}`;
+      showView("view-game");
+      loadQuestion();
+    }
+
+    /* ============================================================
+       RENDER CURRENT QUESTION & TIMER
+       ============================================================ */
+    function renderMaskedTiles(title, revealAll = false) {
+      const container = document.createElement("div");
+      container.className = "tiles-container";
+
+      let globalIdx = 0;
+      const words = title.split(" ");
+      words.forEach((word, wIdx) => {
+        const wordGroup = document.createElement("div");
+        wordGroup.className = "word-group";
+
+        for (let i = 0; i < word.length; i++) {
+          const ch = word[i];
+          const charIndex = globalIdx + i;
+          const tile = document.createElement("span");
+
+          if (/[A-Za-z]/.test(ch)) {
+            const isShown = revealAll || state.revealedIndices.has(charIndex);
+            tile.className = `letter-tile ${isShown ? "revealed" : "blank"}`;
+            tile.textContent = isShown ? ch : "_";
+          } else {
+            tile.className = "letter-tile punct";
+            tile.textContent = ch;
+          }
+          wordGroup.appendChild(tile);
+        }
+
+        globalIdx += word.length + (wIdx < words.length - 1 ? 1 : 0);
+        container.appendChild(wordGroup);
+      });
+
+      return container;
+    }
+
+    function updateRewardPill() {
+      document.getElementById("q-worth-pill").innerHTML =
+        `Reward: <strong>${state.currentQReward} pts</strong>` +
+        (state.currentQReward < BASE_POINTS ? ` (Hints: -${BASE_POINTS - state.currentQReward})` : "");
+    }
+
+    function loadQuestion() {
+      clearInterval(state.timerId);
+      const q = state.questions[state.qIndex];
+      state.answered = false;
+      state.currentQReward = BASE_POINTS;
+      state.currentHintsUsed = [];
+      state.eliminatedOptions = new Set();
+      state.timerLeft = SECONDS_PER_QUESTION;
+
+      // Update HUD
+      document.getElementById("hud-q-counter").textContent = `Question ${state.qIndex + 1} / ${QUESTIONS_PER_ROUND}`;
+      document.getElementById("hud-score").textContent = `${state.score} pts`;
+      document.getElementById("progress-fill").style.width = `${((state.qIndex + 1) / QUESTIONS_PER_ROUND) * 100}%`;
+
+      const diffBadge = document.getElementById("q-diff-badge");
+      diffBadge.className = `diff-badge diff-${q.diff}`;
+      diffBadge.textContent = q.diff;
+      updateRewardPill();
+
+      // Render Prompt Stage
+      const stage = document.getElementById("prompt-stage");
+      stage.innerHTML = "";
+
+      if (state.currentMode === "missing" || state.currentMode === "expert") {
+        state.revealedIndices = computeInitialRevealedIndices(q.title, state.currentMode);
+        const instr = document.createElement("div");
+        instr.className = "prompt-instruction";
+        instr.textContent =
+          state.currentMode === "missing"
+            ? "Guess the Telugu movie title with missing letters:"
+            : "Expert Mode! Only 2–3 letters shown from this long title:";
+        stage.appendChild(instr);
+        stage.appendChild(renderMaskedTiles(q.title, false));
+      } else if (state.currentMode === "emoji") {
+        state.revealedIndices = new Set();
+        const instr = document.createElement("div");
+        instr.className = "prompt-instruction";
+        instr.textContent = "Which Telugu movie do these emojis represent?";
+        const emojisEl = document.createElement("div");
+        emojisEl.className = "emoji-display";
+        emojisEl.textContent = q.emojis;
+        stage.appendChild(instr);
+        stage.appendChild(emojisEl);
+      } else if (state.currentMode === "clues") {
+        state.revealedIndices = new Set();
+        const instr = document.createElement("div");
+        instr.className = "prompt-instruction";
+        instr.textContent = "Identify the Telugu movie from this story & character clue:";
+        const clueEl = document.createElement("div");
+        clueEl.className = "clue-box";
+        clueEl.textContent = `“${q.clue}”`;
+        stage.appendChild(instr);
+        stage.appendChild(clueEl);
+      }
+
+      // Render Hints
+      renderHints(q);
+
+      // Reset Feedback & Next Row
+      const fbPanel = document.getElementById("feedback-panel");
+      fbPanel.className = "feedback-panel";
+      document.getElementById("next-row").className = "next-row";
+      document.getElementById("hint-reveal-box").className = "hint-reveal-box";
+      document.getElementById("hint-reveal-box").textContent = "";
+
+      // Render Answer Controls
+      const choicesGrid = document.getElementById("choices-grid");
+      const typeForm = document.getElementById("type-form");
+      const typeInput = document.getElementById("type-input");
+      const submitBtn = document.getElementById("btn-submit-type");
+
+      if (state.answerStyle === "choice") {
+        typeForm.style.display = "none";
+        choicesGrid.style.display = "grid";
+        renderChoices(q);
+      } else {
+        choicesGrid.style.display = "none";
+        typeForm.style.display = "flex";
+        typeInput.value = "";
+        typeInput.disabled = false;
+        submitBtn.disabled = false;
+        setTimeout(() => typeInput.focus(), 80);
+      }
+
+      // Start 15s Timer
+      updateTimerVisual();
+      state.timerId = setInterval(() => {
+        state.timerLeft--;
+        updateTimerVisual();
+        if (state.timerLeft <= 3 && state.timerLeft > 0) sfx.tick();
+        if (state.timerLeft <= 0) {
+          clearInterval(state.timerId);
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function updateTimerVisual() {
+      const ring = document.getElementById("timer-ring");
+      const num = document.getElementById("timer-num");
+      const wrap = document.getElementById("timer-wrap");
+      const circumference = 176;
+      const offset = circumference * (1 - state.timerLeft / SECONDS_PER_QUESTION);
+      ring.style.strokeDashoffset = offset;
+      num.textContent = state.timerLeft;
+
+      wrap.classList.remove("warning", "danger");
+      if (state.timerLeft <= 4) {
+        wrap.classList.add("danger");
+      } else if (state.timerLeft <= 8) {
+        wrap.classList.add("warning");
+      }
+    }
+
+    function renderChoices(movie) {
+      const grid = document.getElementById("choices-grid");
+      grid.innerHTML = "";
+      const options = buildChoicesForQuestion(movie, state.currentMode);
+      const keys = ["A", "B", "C", "D"];
+
+      options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.dataset.title = opt.title;
+        btn.innerHTML = `<span class="choice-key">${keys[idx]}</span><span>${opt.title}</span>`;
+        btn.addEventListener("click", () => handleChoiceSelect(opt.title, btn));
+        grid.appendChild(btn);
+      });
+    }
+
+    /* ============================================================
+       HINTS SYSTEM WITH POINT DEDUCTIONS
+       ============================================================ */
+    function renderHints(movie) {
+      const row = document.getElementById("hints-btn-row");
+      row.innerHTML = "";
+
+      const hints = [];
+      if (state.currentMode === "missing" || state.currentMode === "expert") {
+        hints.push({
+          id: "reveal_letters",
+          label: "🔤 Reveal 2 Letters (-3 pts)",
+          cost: 3,
+          action: () => {
+            const hidden = getLetterIndices(movie.title).filter((i) => !state.revealedIndices.has(i));
+            shuffleArray(hidden).slice(0, 2).forEach((idx) => state.revealedIndices.add(idx));
+            const stage = document.getElementById("prompt-stage");
+            const existingTiles = stage.querySelector(".tiles-container");
+            if (existingTiles) existingTiles.replaceWith(renderMaskedTiles(movie.title, false));
+            return `Revealed 2 extra letters in the title!`;
+          }
+        });
+      } else {
+        hints.push({
+          id: "first_letters",
+          label: "🔤 Word Pattern (-3 pts)",
+          cost: 3,
+          action: () => {
+            const pattern = movie.title
+              .split(" ")
+              .map((w) => w[0] + "_".repeat(Math.max(0, w.length - 1)))
+              .join("   ");
+            return `Title pattern: ${pattern}`;
+          }
+        });
+      }
+
+      hints.push({
+        id: "cast_year",
+        label: "🎭 Lead Cast & Year (-3 pts)",
+        cost: 3,
+        action: () => `Starring ${movie.actor} (${movie.year}) • Directed by ${movie.director}`
+      });
+
+      if (state.answerStyle === "choice") {
+        hints.push({
+          id: "fifty_fifty",
+          label: "✂️ 50/50 Eliminate 2 (-4 pts)",
+          cost: 4,
+          action: () => {
+            const btns = Array.from(document.querySelectorAll("#choices-grid .choice-btn"));
+            const wrongBtns = btns.filter((b) => b.dataset.title !== movie.title);
+            shuffleArray(wrongBtns).slice(0, 2).forEach((b) => {
+              b.classList.add("eliminated");
+              b.disabled = true;
+            });
+            return `Removed 2 incorrect options!`;
+          }
+        });
+      }
+
+      hints.forEach((h) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hint-btn";
+        btn.textContent = h.label;
+        btn.addEventListener("click", () => {
+          if (state.answered || state.currentHintsUsed.includes(h.id)) return;
+          sfx.hint();
+          state.currentHintsUsed.push(h.id);
+          state.hintsUsedRound++;
+          state.currentQReward = Math.max(1, state.currentQReward - h.cost);
+          updateRewardPill();
+          btn.disabled = true;
+
+          const msg = h.action();
+          const box = document.getElementById("hint-reveal-box");
+          box.textContent = `💡 Hint: ${msg}`;
+          box.classList.add("visible");
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function disableAllHints() {
+      document.querySelectorAll("#hints-btn-row .hint-btn").forEach((b) => (b.disabled = true));
+    }
+
+    /* ============================================================
+       ANSWER EVALUATION & FEEDBACK
+       ============================================================ */
+    function handleChoiceSelect(selectedTitle, clickedBtn) {
+      if (state.answered) return;
+      const q = state.questions[state.qIndex];
+      const isCorrect = selectedTitle === q.title;
+      finalizeQuestion(isCorrect, false, clickedBtn);
+    }
+
+    document.getElementById("type-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (state.answered) return;
+      const inputVal = document.getElementById("type-input").value.trim();
+      if (!inputVal) return;
+      const q = state.questions[state.qIndex];
+      const isCorrect = isGuessCorrect(inputVal, q);
+      finalizeQuestion(isCorrect, false, null);
+    });
+
+    function handleTimeOut() {
+      if (state.answered) return;
+      finalizeQuestion(false, true, null);
+    }
+
+    function finalizeQuestion(isCorrect, timedOut, clickedBtn) {
+      state.answered = true;
+      clearInterval(state.timerId);
+      disableAllHints();
+
+      const q = state.questions[state.qIndex];
+
+      // Reveal full tiles if in Missing Letters or Expert
+      if (state.currentMode === "missing" || state.currentMode === "expert") {
+        const stage = document.getElementById("prompt-stage");
+        const existingTiles = stage.querySelector(".tiles-container");
+        if (existingTiles) existingTiles.replaceWith(renderMaskedTiles(q.title, true));
+      }
+
+      // Lock & highlight Choices or Type input
+      if (state.answerStyle === "choice") {
+        document.querySelectorAll("#choices-grid .choice-btn").forEach((btn) => {
+          btn.disabled = true;
+          if (btn.dataset.title === q.title) btn.classList.add("correct");
+          else if (btn === clickedBtn && !isCorrect) btn.classList.add("wrong");
+        });
+      } else {
+        document.getElementById("type-input").disabled = true;
+        document.getElementById("btn-submit-type").disabled = true;
+      }
+
+      let pointsEarned = 0;
+      if (isCorrect) {
+        pointsEarned = state.currentQReward;
+        state.score += pointsEarned;
+        state.streak++;
+        if (state.streak > state.bestRoundStreak) state.bestRoundStreak = state.streak;
+        sfx.correct();
+      } else {
+        state.streak = 0;
+        sfx.wrong();
+      }
+
+      document.getElementById("hud-score").textContent = `${state.score} pts`;
+
+      // Record in round history
+      state.roundHistory.push({
+        movie: q,
+        correct: isCorrect,
+        timedOut,
+        pointsEarned,
+        hintsCount: state.currentHintsUsed.length
+      });
+
+      // Show Feedback Banner
+      const fbPanel = document.getElementById("feedback-panel");
+      const fbStatus = document.getElementById("feedback-status");
+      const fbPts = document.getElementById("feedback-pts");
+      const fbInfo = document.getElementById("feedback-info");
+
+      fbPanel.className = `feedback-panel visible ${isCorrect ? "is-correct" : "is-wrong"}`;
+
+      if (isCorrect) {
+        fbStatus.textContent = "🎉 Super! Correct Answer!";
+        fbPts.textContent = `+${pointsEarned} pts`;
+      } else if (timedOut) {
+        fbStatus.textContent = "⏰ Time's Up!";
+        fbPts.textContent = "0 pts";
+      } else {
+        fbStatus.textContent = "❌ Oops! Incorrect Answer";
+        fbPts.textContent = "0 pts";
+      }
+
+      fbInfo.innerHTML = `
+        <strong>${q.title}</strong> (${q.year}) • ${q.genre}<br/>
+        <strong>Cast:</strong> ${q.actor} • <strong>Director:</strong> ${q.director}<br/>
+        <strong>Iconic Character:</strong> ${q.character}
+      `;
+
+      // Show Next Question Button
+      const nextBtn = document.getElementById("btn-next-q");
+      nextBtn.textContent =
+        state.qIndex === QUESTIONS_PER_ROUND - 1 ? "See Final Results 🏆" : "Next Question →";
+      document.getElementById("next-row").classList.add("visible");
+    }
+
+    function nextQuestion() {
+      sfx.click();
+      state.qIndex++;
+      if (state.qIndex < QUESTIONS_PER_ROUND) {
+        loadQuestion();
+      } else {
+        finishRound();
+      }
+    }
+
+    /* ============================================================
+       RESULTS SCREEN & LOCAL SCORE PERSISTENCE
+       ============================================================ */
+    function getRankTitle(score) {
+      if (score >= 90) return "👑 Tollywood Mega Star";
+      if (score >= 70) return "🔥 Box Office Blockbuster";
+      if (score >= 50) return "🎬 Super Hit Cinephile";
+      if (score >= 30) return "🌟 Rising Tollywood Fan";
+      return "🍿 Weekend Movie Buff";
+    }
+
+    function finishRound() {
+      clearInterval(state.timerId);
+      sfx.finish();
+
+      const correctCount = state.roundHistory.filter((r) => r.correct).length;
+      const accuracy = Math.round((correctCount / QUESTIONS_PER_ROUND) * 100);
+
+      // Update Local Storage
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      stats.totalCorrect += correctCount;
+      if (state.bestRoundStreak > stats.bestStreak) stats.bestStreak = state.bestRoundStreak;
+
+      const prevModeBest = stats.modeBest[state.currentMode] || 0;
+      const isNewRecord = state.score > prevModeBest && state.score > 0;
+      if (state.score > prevModeBest) stats.modeBest[state.currentMode] = state.score;
+      if (state.score > stats.overallBest) stats.overallBest = state.score;
+      saveStats(stats);
+
+      // Populate Results UI
+      document.getElementById("res-rank-badge").textContent = getRankTitle(state.score);
+      document.getElementById("res-final-score").textContent = `${state.score} / 100`;
+      document.getElementById("res-new-record").style.display = isNewRecord ? "inline-block" : "none";
+      document.getElementById("res-correct").textContent = `${correctCount} / ${QUESTIONS_PER_ROUND}`;
+      document.getElementById("res-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("res-hints").textContent = state.hintsUsedRound;
+      document.getElementById("res-streak").textContent = state.bestRoundStreak;
+
+      const reviewList = document.getElementById("res-review-list");
+      reviewList.innerHTML = "";
+      state.roundHistory.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = `review-item ${item.correct ? "" : "missed"}`;
+        div.innerHTML = `
+          <div>
+            <div class="review-title">${idx + 1}. ${item.movie.title} (${item.movie.year})</div>
+            <div class="review-sub">${item.movie.actor} • ${item.correct ? "Guessed correctly" : item.timedOut ? "Timed out" : "Missed"}</div>
+          </div>
+          <div class="review-pts" style="color: ${item.correct ? "var(--emerald)" : "var(--crimson)"}">
+            ${item.correct ? "+" + item.pointsEarned : "0"} pts
+          </div>
+        `;
+        reviewList.appendChild(div);
+      });
+
+      showView("view-results");
+      if (state.score >= 50) launchConfetti(75);
+    }
+
+    /* ============================================================
+       EVENT LISTENERS
+       ============================================================ */
+    // Answer Style Toggle
+    document.querySelectorAll("[data-style]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sfx.click();
+        document.querySelectorAll("[data-style]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.answerStyle = btn.dataset.style;
+      });
+    });
+
+    // Difficulty Toggle
+    document.querySelectorAll("[data-diff]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sfx.click();
+        document.querySelectorAll("[data-diff]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.difficulty = btn.dataset.diff;
+      });
+    });
+
+    // Hero Play Now Button (Starts Missing Letters immediately)
+    document.getElementById("btn-hero-play").addEventListener("click", () => {
+      startRound("missing");
+    });
+
+    // Scroll to Modes
+    document.getElementById("btn-scroll-modes").addEventListener("click", () => {
+      sfx.click();
+      document.getElementById("modes-section").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Mode Category Play Buttons
+    document.querySelectorAll("[data-start-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => startRound(btn.dataset.startMode));
+    });
+
+    // Next Question, Exit, Play Again, Home
+    document.getElementById("btn-next-q").addEventListener("click", nextQuestion);
+    document.getElementById("btn-quit-game").addEventListener("click", () => { sfx.click(); goHome(); });
+    document.getElementById("btn-nav-home").addEventListener("click", () => { sfx.click(); goHome(); });
+    document.getElementById("btn-logo-home").addEventListener("click", () => { sfx.click(); goHome(); });
+    document.getElementById("btn-results-home").addEventListener("click", () => { sfx.click(); goHome(); });
+    document.getElementById("btn-play-again").addEventListener("click", () => startRound(state.currentMode));
+
+    // Sound Toggle
+    document.getElementById("btn-sound-toggle").addEventListener("click", (e) => {
+      state.soundOn = !state.soundOn;
+      e.currentTarget.textContent = state.soundOn ? "🔊 Sound On" : "🔇 Muted";
+      if (state.soundOn) sfx.click();
+    });
+
+    // Reset Local Stats
+    document.getElementById("btn-reset-stats").addEventListener("click", () => {
+      sfx.click();
+      saveStats(getDefaultStats());
+      renderHomeStats();
+    });
+
+    // Keyboard Support (Enter to advance after answering)
+    document.addEventListener("keydown", (e) => {
+      const gameActive = document.getElementById("view-game").classList.contains("active");
+      if (!gameActive) return;
+      if (e.key === "Enter" && state.answered) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Initialize Home Stats on Load
+    renderHomeStats();
+  </script>
+</body>
+</html>
