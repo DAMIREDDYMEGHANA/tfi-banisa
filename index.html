@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tollywood Guess Master — Telugu Cinema Quiz Game</title>
+  <title>TFIBANISA – Telugu Movie Guessing Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -612,6 +612,22 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .hero-tagline {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    color: var(--gold);
+    margin-top: 8px;
+    margin-bottom: 6px;
+}
+
+.hero-subtagline {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #ffffff;
+    letter-spacing: 1px;
+    margin-top: 0;
+    opacity: 0.9;
+}
 
     .hero-desc {
       max-width: 650px;
@@ -1597,7 +1613,7 @@
     <div class="auth-card">
       <div class="auth-brand">
         <div class="auth-brand-icon">🎬</div>
-        <h1 class="auth-brand-title">Tollywood Guess Master</h1>
+        <h1 class="auth-brand-title">TFI BANISA</h1>
         <p class="auth-brand-sub">Sign in to enter the Telugu Cinema Quiz Arena</p>
       </div>
 
@@ -1679,7 +1695,7 @@
         </button>
 
         <div class="auth-switch-row">
-          <span id="auth-switch-text">New to Tollywood Guess Master?</span>
+          <span id="auth-switch-text">New to TFI BANISA?</span>
           <button type="button" class="auth-switch-link" id="btn-auth-switch">Create an account</button>
         </div>
       </div>
@@ -1693,7 +1709,7 @@
       <button class="logo-btn" id="btn-logo-home" title="Return to Home">
         <div class="logo-icon">🎬</div>
         <div class="logo-text-wrap">
-          <span class="logo-title">Tollywood Guess Master</span>
+          <span class="logo-title">TFI BANISA</span>
           <span class="logo-sub">120+ Telugu Cinema Classics &amp; Hits</span>
         </div>
       </button>
@@ -1718,8 +1734,8 @@
     <!-- VIEW 1: HOMEPAGE -->
     <main id="view-home" class="view active">
       <section class="hero-card">
-        <div class="hero-badge">⭐ Ultimate Telugu Movie Challenge</div>
-        <h1 class="hero-heading">How Well Do You Know <span>Telugu Cinema?</span></h1>
+        <div class="hero-badge">⭐ Nee TFI Knowledge Ki Oka Test</div>
+        <p class="hero-tagline">Think Fast. Guess Right!</p>
         <p class="hero-desc">
           Test your Tollywood stardom across 120+ iconic Telugu movies—from golden-era classics to pan-India blockbusters. Beat the 15-second clock across 4 thrilling game modes!
         </p>
@@ -2062,7 +2078,7 @@
       authSubmitBtn.textContent = isSignup ? "Create Account & Play →" : "Sign In & Play →";
       authSwitchTextEl.textContent = isSignup
         ? "Already have an account?"
-        : "New to Tollywood Guess Master?";
+        : "New to TFI BANISA?";
       authSwitchBtn.textContent = isSignup ? "Sign in instead" : "Create an account";
     }
 
@@ -3183,7 +3199,7 @@
   font-size: 14px;
   background: #17112b;
 ">
-  © 2026 Tollywood Guess Master | All Rights Reserved
+  © 2026 TFI BANISA | All Rights Reserved
 </footer>
 </body>
 </html>
